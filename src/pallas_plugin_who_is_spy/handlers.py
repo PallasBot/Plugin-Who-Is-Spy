@@ -294,12 +294,16 @@ async def handle_start(bot: Bot, event: GroupMessageEvent, arg: Message = Comman
         await cmd_start.finish(err_empty_word_bank())
 
     text = arg.extract_plain_text().strip()
-    undercover_count, blank_count, show_role = parse_start_args(
-        text,
-        default_undercovers=cfg.spy_default_undercovers,
-        default_blanks=cfg.spy_default_blanks,
-        default_show_role=cfg.spy_show_role_default,
-    )
+    try:
+        undercover_count, blank_count, show_role = parse_start_args(
+            text,
+            default_undercovers=cfg.spy_default_undercovers,
+            default_blanks=cfg.spy_default_blanks,
+            default_show_role=cfg.spy_show_role_default,
+        )
+    except ValueError as error:
+        await cmd_start.finish(str(error))
+        return
     if undercover_count >= player_count:
         undercover_count = max(1, player_count // 3)
     max_blanks = max(0, player_count - undercover_count - 1)

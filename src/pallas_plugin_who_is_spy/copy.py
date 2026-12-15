@@ -202,11 +202,11 @@ def status_panel(*, round_no: int, alive: int, numbered: str, voting: bool) -> s
 
 
 def err_game_in_progress() -> str:
-    return f"本群正在玩。要停发「{CMD_END}」。"
+    return f"本群正在玩，要结束请发「{CMD_END}」。"
 
 
 def err_room_busy() -> str:
-    return f"本群已有房间。先「{CMD_END}」再开。"
+    return f"本群已有房间，请先发「{CMD_END}」再开。"
 
 
 def err_no_room() -> str:
@@ -282,7 +282,7 @@ def room_closed(*, civilian_word: str = "", undercover_word: str = "") -> str:
 
 
 def pm_no_vote_pending() -> str:
-    return "现在没有要你投票的局。"
+    return "当前没有等你投票的局。"
 
 
 def pm_already_voted() -> str:
