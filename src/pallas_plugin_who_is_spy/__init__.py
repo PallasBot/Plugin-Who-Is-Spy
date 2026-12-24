@@ -130,7 +130,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_scene": SCENE_GROUP,
                 "trigger_condition": f"{CMD_OPEN} / 牛牛谁是卧底",
                 "command_permission": "who_is_spy.open",
-                "brief_des": "房主开房间",
+                "brief_des": "创建卧底房间，默认至少 4 人可开局",
                 "detail_des": (
                     f"房主开房后自动加入名册；其他人发「{CMD_JOIN}」加入、"
                     f"「{CMD_QUIT}」退出。至少满下限人数（默认 4 人）后，房主发「{CMD_START}」或「牛牛开始」开局。"
@@ -159,12 +159,13 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_scene": SCENE_GROUP,
                 "trigger_condition": f"{CMD_START} / 牛牛开始 [潜藏人数] [白板] [暗牌|明牌]",
                 "command_permission": "who_is_spy.start",
-                "brief_des": "房主发词牌并开始",
+                "brief_des": "私聊发词牌开局，可选卧底人数、白板与明暗牌",
                 "detail_des": (
                     "须为房主且人数达本局下限。词牌私聊发送（好友优先，否则临时会话或邮箱）。"
                     "非好友须先私聊牛牛任意消息一次，牛牛才能回信发词/投票。"
                     "每人都会收到词库词语，或白板身份（无词、不计入平民/卧底胜负计数）。"
                     "私聊默认暗牌（例：「你的词：可乐」）；白板例：「你没有词语（白板）」；明牌会附带身份。"
+                    "可指定 1～3 名卧底、0～2 名白板，但仍须满足本局开局总人数和角色人数要求。"
                     "本局口令可加「白板」「白板2」「无白板」，以及「暗牌」「明牌」。"
                     "示例：①「牛牛发身份」②「牛牛发身份 2 白板」③「牛牛发身份 明牌」④「牛牛开始 1 白板 暗牌」。"
                     "若私聊只见「你的词：」后没有字，是消息未送达，请先私聊牛牛一次、加好友或查 QQ 邮箱。"
@@ -178,7 +179,7 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_method": "on_message",
                 "trigger_scene": SCENE_GROUP,
                 "trigger_condition": "讨论阶段 @牛牛 并附带描述文本",
-                "brief_des": "记为本轮正式述词",
+                "brief_des": "@牛牛 述词，全员述完默认自动投票",
                 "detail_des": (
                     "仅讨论阶段、在场玩家可用；每人每轮一次，@牛牛 后须有描述正文。"
                     "全员 @牛牛 述词后默认自动进入私聊投票，并在群内先发本轮述词复盘；"
@@ -232,11 +233,11 @@ __plugin_meta__ = PluginMetadata(
                 "trigger_method": "on_message",
                 "trigger_scene": SCENE_PRIVATE,
                 "trigger_condition": "投票阶段私聊回复数字序次（0=弃权）",
-                "brief_des": "匿名投票",
+                "brief_des": "私聊数字投票，群内公布得票数",
                 "detail_des": (
                     f"房主发「{CMD_VOTE}」后牛牛私聊序次列表与本轮述词总结；"
                     "回复数字投对应玩家，0 为弃权。"
-                    f"全员投毕后群内公布票型（含弃权）。序次见「{CMD_STATUS}」。"
+                    f"全员投毕后群内公布各玩家得票数和弃权票数，不公开每个人投给谁。序次见「{CMD_STATUS}」。"
                     "示例：列表为「1. 甲 2. 乙」时，私聊「1」投甲，「0」弃权。"
                 ),
             },
